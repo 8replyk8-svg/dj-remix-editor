@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Audio storage (no queremos subir canciones/stems al repo)
+backend/storage/uploads/*
+backend/storage/stems/*
+backend/storage/exports/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/stems/.gitkeep
+!backend/storage/exports/.gitkeep
+
+# Env
+.env
+.DS_Store
