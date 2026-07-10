@@ -6,6 +6,7 @@ La primera vez que se ejecuta, Demucs descarga los pesos del modelo
 (~80-300MB dependiendo del modelo). Despues de eso, todo corre offline.
 """
 import subprocess
+import sys
 from pathlib import Path
 
 STEM_NAMES = ["vocals", "drums", "bass", "other"]
@@ -19,7 +20,7 @@ def separate_stems(input_path: str, output_dir: str, model: str = "htdemucs") ->
     Devuelve un diccionario {stem_name: filepath}.
     """
     cmd = [
-        "python", "-m", "demucs",
+        sys.executable, "-m", "demucs",
         "-n", model,
         "-o", output_dir,
         input_path,

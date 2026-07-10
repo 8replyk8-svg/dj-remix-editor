@@ -5,9 +5,10 @@ import { STORAGE_URL } from "../api";
 // Convierte una ruta absoluta del backend (ej: /home/.../storage/stems/x.wav)
 // en una URL servible (ej: http://localhost:8000/storage/stems/x.wav)
 function toStorageUrl(absolutePath) {
-  const marker = "/storage/";
-  const idx = absolutePath.indexOf(marker);
-  const relative = idx >= 0 ? absolutePath.slice(idx + marker.length) : absolutePath;
+  const normalized = absolutePath.replace(/\\/g, "/");
+  const marker = "storage/";
+  const idx = normalized.indexOf(marker);
+  const relative = idx >= 0 ? normalized.slice(idx + marker.length) : normalized;
   return `${STORAGE_URL}/${relative}`;
 }
 
